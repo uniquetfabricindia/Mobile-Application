@@ -1,0 +1,33 @@
+version: '3.9'
+
+services:
+  uniquet-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: uniquet-app
+    environment:
+      DB_HOST: postgres
+      DB_PORT: ${DB_PORT}
+      DB_NAME: ${DB_NAME}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      SERVER_PORT: ${SERVER_PORT}
+      APP_PROFILE: ${APP_PROFILE}
+      JAVA_TOOL_OPTIONS: "-Xmx512m -Xms256m"
+    ports:
+      - "8080:${SERVER_PORT}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - uniquet-network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  uniquet-network:
+    driver: bridge
