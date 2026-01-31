@@ -1,5 +1,14 @@
+package com.example.UniqueT.common;
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.time.LocalDateTime;
+
 @MappedSuperclass
-@Getter @Setter
+@Getter
+@Setter
 public abstract class BaseEntity {
 
     @Id
@@ -8,4 +17,14 @@ public abstract class BaseEntity {
 
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
+
+    @PrePersist
+    public void prePersist() {
+        createdAt = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    public void preUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
 }
