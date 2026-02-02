@@ -3,15 +3,24 @@ package com.example.UniqueT.modules.auth.security;
 import com.example.UniqueT.modules.auth.model.Admin;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
+import io.jsonwebtoken.security.Keys;
 import org.springframework.stereotype.Service;
 
+import javax.crypto.SecretKey;
+import java.nio.charset.StandardCharsets;
 import java.util.Date;
 
 @Service
 public class JwtService {
 
-    private static final String SECRET_KEY = "UNIQUE_T_ADMIN_SECRET";
+    private static final String SECRET_KEY = "UniqueT-Admin-Secret-Key-For-JWT-Token-Generation-2026";
     private static final long EXPIRATION_TIME = 24 * 60 * 60 * 1000; // 1 day
+    private final SecretKey key;
+
+    public JwtService() {
+        // Create a proper SecretKey from the string
+        this.key = Keys.hmacShaKeyFor(SECRET_KEY.getBytes(StandardCharsets.UTF_8));
+    }
 
     public String generateToken(Admin admin) {
         return Jwts.builder()
@@ -19,7 +28,7 @@ public class JwtService {
                 .claim("role", admin.getRole().getRoleName())
                 .setIssuedAt(new Date())
                 .setExpiration(new Date(System.currentTimeMillis() + EXPIRATION_TIME))
-                .signWith(SignatureAlgorithm.HS256, SECRET_KEY)
+                .signWith(key, SignatureAlgorithm.HS256)
                 .compact();
     }
 }
