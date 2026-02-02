@@ -1,14 +1,11 @@
 package com.example.UniqueT.modules.auth.model;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
 import com.example.UniqueT.common.BaseEntity;
 
 
 @Entity
 @Table(name = "roles")
-@Getter @Setter
 public class Role extends BaseEntity {
 
     @Column(nullable = false, unique = true)
@@ -16,4 +13,20 @@ public class Role extends BaseEntity {
 
     @Column(columnDefinition = "TEXT")
     private String permissions; // JSON
+
+    public String getRoleName() {
+        return roleName;
+    }
+
+    public void setRoleName(String roleName) {
+        this.roleName = roleName;
+    }
+
+    public String getPermissions() {
+        return permissions;
+    }
+
+    public void setPermissions(String permissions) {
+        this.permissions = permissions;
+    }
 }

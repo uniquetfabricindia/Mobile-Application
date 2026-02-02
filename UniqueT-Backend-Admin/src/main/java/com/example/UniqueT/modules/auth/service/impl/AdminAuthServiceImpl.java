@@ -1,6 +1,7 @@
 package com.example.UniqueT.modules.auth.service;
 
 import com.example.UniqueT.modules.auth.dto.request.AdminLoginRequest;
+import com.example.UniqueT.modules.auth.dto.request.AdminPasswordUpdateRequest;
 import com.example.UniqueT.modules.auth.dto.request.AdminRegisterRequest;
 import com.example.UniqueT.modules.auth.dto.response.AdminLoginResponse;
 import com.example.UniqueT.modules.auth.model.Admin;
@@ -21,6 +22,7 @@ public class AdminAuthServiceImpl implements AdminAuthService {
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
 
+    // login_service
     @Override
     public AdminLoginResponse login(AdminLoginRequest request) {
 
@@ -33,14 +35,15 @@ public class AdminAuthServiceImpl implements AdminAuthService {
 
         String token = jwtService.generateToken(admin);
 
-        return AdminLoginResponse.builder()
-                .token(token)
-                .adminId(admin.getId())
-                .name(admin.getName())
-                .role(admin.getRole().getRoleName())
-                .build();
+        return new AdminLoginResponse(
+            token,
+            admin.getId(),
+            admin.getName(),
+            admin.getRole().getRoleName()
+        );
     }
 
+    // register_service
     @Override
     public Admin registerAdmin(AdminRegisterRequest request) {
         // Check if admin already exists
@@ -61,4 +64,20 @@ public class AdminAuthServiceImpl implements AdminAuthService {
 
         return adminRepository.save(admin);
     }
+
+    // update_admin_password - Uses email extracted from JWT token
+    @Override
+    public void updatePassword(String email, AdminPasswordUpdateRequest request) {
+
+        Admin admin = adminRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("Admin not found"));
+
+        if (!passwordEncoder.matches(request.getCurrentPassword(), admin.getPassword())) {
+            throw new RuntimeException("Current password is incorrect");
+        }
+
+        admin.setPassword(passwordEncoder.encode(request.getNewPassword()));
+        adminRepository.save(admin);
+    }
+
 }
