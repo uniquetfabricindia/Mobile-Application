@@ -5,6 +5,7 @@ public class AdminRegisterRequest {
     private String email;
     private String password;
     private Long roleId;
+    private String role;
 
     public AdminRegisterRequest() {
     }
@@ -46,5 +47,13 @@ public class AdminRegisterRequest {
 
     public void setRoleId(Long roleId) {
         this.roleId = roleId;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
     }
 }

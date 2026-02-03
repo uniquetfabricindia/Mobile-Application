@@ -51,9 +51,17 @@ public class AdminAuthServiceImpl implements AdminAuthService {
             throw new RuntimeException("Admin with this email already exists");
         }
 
-        // Get role
-        Role role = roleRepository.findById(request.getRoleId())
-                .orElseThrow(() -> new RuntimeException("Role not found"));
+        // Get role (by id or name)
+        Role role;
+        if (request.getRoleId() != null) {
+            role = roleRepository.findById(request.getRoleId())
+                    .orElseThrow(() -> new RuntimeException("Role not found"));
+        } else if (request.getRole() != null && !request.getRole().isBlank()) {
+            role = roleRepository.findByRoleName(request.getRole())
+                    .orElseThrow(() -> new RuntimeException("Role not found"));
+        } else {
+            throw new RuntimeException("Role id or role name is required");
+        }
 
         // Create new admin
         Admin admin = new Admin();
