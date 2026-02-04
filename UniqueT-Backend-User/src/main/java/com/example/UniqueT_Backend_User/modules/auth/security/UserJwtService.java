@@ -3,6 +3,8 @@ package com.example.UniqueT_Backend_User.modules.auth.security;
 import com.example.UniqueT_Backend_User.modules.auth.model.User;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
@@ -29,4 +31,20 @@ public class UserJwtService {
 				.signWith(key)
 				.compact();
 	}
+
+	public Long getCurrentUserId() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        
+        if (authentication == null || !authentication.isAuthenticated() 
+            || "anonymousUser".equals(authentication.getPrincipal())) {
+            return null; // Return null for anonymous users
+        }
+        
+        String principal = authentication.getName();
+        try {
+            return Long.parseLong(principal);
+        } catch (NumberFormatException e) {
+            return null; // Return null if parsing fails
+        }
+    }
 }
