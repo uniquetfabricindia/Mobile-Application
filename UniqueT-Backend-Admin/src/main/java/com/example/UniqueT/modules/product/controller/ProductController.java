@@ -1,8 +1,8 @@
 package com.example.UniqueT.modules.product.controller;
 
 import com.example.UniqueT.common.ApiResponse;
-import com.example.UniqueT.modules.product.dto.request.CreateProductRequest;
-import com.example.UniqueT.modules.product.dto.response.ProductResponse;
+import com.example.UniqueT.modules.product.dto.request.*;
+import com.example.UniqueT.modules.product.dto.response.*;
 import com.example.UniqueT.modules.product.service.ProductService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
@@ -29,15 +29,16 @@ public class ProductController {
     }
 
     // 2️⃣ Update product
-    // @PutMapping("/{id}")
-    // public ResponseEntity<ApiResponse<ProductResponse>> update(
-    //         @PathVariable Long id,
-    //         @Valid @RequestBody UpdateProductRequest request) {
+    @PutMapping("/{productId}")
+    public ResponseEntity<ApiResponse<ProductResponse>> updateProduct(
+            @PathVariable Long productId,
+            @Valid @RequestBody UpdateProductRequest request) {
 
-    //     return ResponseEntity.ok(
-    //             ApiResponse.success(productService.updateProduct(id, request))
-    //     );
-    // }
+        return ResponseEntity.ok(
+                ApiResponse.success(productService.updateProduct(productId, request))
+        );
+    }
+
 
     // 3️⃣ Get product by ID
     // @GetMapping("/{id}")

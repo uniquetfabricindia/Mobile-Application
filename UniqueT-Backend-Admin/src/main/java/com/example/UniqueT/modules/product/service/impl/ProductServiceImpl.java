@@ -1,7 +1,8 @@
 package com.example.UniqueT.modules.product.service.impl;
 
-import com.example.UniqueT.modules.product.dto.request.CreateProductRequest;
-import com.example.UniqueT.modules.product.dto.response.ProductResponse;
+import com.example.UniqueT.modules.product.dto.request.*;
+import com.example.UniqueT.modules.product.dto.response.*;
+import com.example.UniqueT.modules.product.mapper.*;
 import com.example.UniqueT.modules.product.model.Product;
 import com.example.UniqueT.modules.product.repository.ProductRepository;
 import com.example.UniqueT.modules.product.service.ProductService;
@@ -21,6 +22,7 @@ public class ProductServiceImpl implements ProductService {
 
     private final ProductRepository productRepository;
     private final CategoryRepository categoryRepository;
+    private final ProductMapper productMapper;
 
     @Override
     public ProductResponse createProduct(CreateProductRequest request) {
@@ -43,4 +45,25 @@ public class ProductServiceImpl implements ProductService {
                 .status(saved.getStatus().name())
                 .build();
     }
+
+    @Override
+    public ProductResponse updateProduct(Long productId, UpdateProductRequest request) {
+
+        Product product = productRepository.findByIdAndIsDeletedFalse(productId)
+                .orElseThrow(() -> new ResourceNotFoundException("Product not found"));
+
+        product.setName(request.getName());
+        product.setDescription(request.getDescription());
+        product.setPrice(request.getPrice());
+        
+        // Ensure isDeleted is never null
+        if (product.getIsDeleted() == null) {
+            product.setIsDeleted(false);
+        }
+
+        productRepository.save(product);
+
+        return productMapper.toResponse(product);
+    }
+
 }
