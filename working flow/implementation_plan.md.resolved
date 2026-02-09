@@ -1,0 +1,130 @@
+# Panel Feature Distribution Plan
+
+## Overview
+Restructure the two admin panels so that **Super Admin has full control** while **Admin has limited operational features**.
+
+---
+
+## Current State Analysis
+
+### Super Admin Panel (Port 5174) - Currently Has:
+✅ Dashboard  
+✅ Products  
+✅ Categories  
+✅ Collections  
+✅ Orders  
+✅ CMS Content  
+✅ Coupons/Offers  
+✅ Users  
+✅ Notifications  
+✅ SEO Settings  
+✅ Admin Management  
+✅ Activity Logs  
+
+### Admin Panel (Port 5173) - Currently Has:
+✅ Dashboard  
+✅ Orders  
+✅ Inventory  
+✅ Tasks  
+✅ Activity Log  
+✅ Products  
+✅ Users  
+✅ Categories  
+✅ Coupons  
+✅ CMS Content  
+✅ Notifications  
+
+---
+
+## Proposed Feature Distribution
+
+### 🔴 Super Admin Panel (Full Control)
+**Strategic & System Management**
+
+| Feature | Purpose |
+|---------|---------|
+| **Dashboard** | Complete analytics, revenue, system health |
+| **Products** | Full CRUD, pricing, variants |
+| **Categories** | Manage all categories |
+| **Collections** | Curate product collections |
+| **Orders** | View all orders, refunds, analytics |
+| **CMS Content** | Edit all website content |
+| **Coupons/Offers** | Create/manage all promotions (no limits) |
+| **Users/Customers** | Full customer management |
+| **SEO Settings** | Meta tags, sitemaps, redirects |
+| **Admin Management** | Create/manage admin accounts |
+| **Notifications** | System-wide announcements |
+| **Activity Logs** | View all admin activities |
+
+---
+
+### 🟡 Admin Panel (Operational Only)
+**Day-to-Day Operations**
+
+| Feature | Purpose | Restrictions |
+|---------|---------|--------------|
+| **Dashboard** | Operational metrics only | No revenue/financial data |
+| **Orders** | Process orders, update status | View/update only, no delete |
+| **Inventory** | Update stock levels | Cannot change pricing |
+| **Tasks** | Daily task management | Assigned tasks only |
+| **Activity Log** | Own activities only | Cannot see other admins |
+
+**❌ REMOVED from Admin Panel:**
+- ~~Products~~ (Cannot create/edit products)
+- ~~Users~~ (Cannot manage customers)
+- ~~Categories~~ (Cannot modify catalog structure)
+- ~~Coupons~~ (Cannot create promotions)
+- ~~CMS Content~~ (Cannot edit website content)
+- ~~Notifications~~ (Cannot send notifications)
+
+---
+
+## Implementation Changes
+
+### Admin Panel - Remove Features
+
+#### [MODIFY] [Sidebar.jsx](file:///c:/uniquet/admin/src/components/layout/Sidebar.jsx)
+Remove menu items:
+- Products
+- Users
+- Categories
+- Coupons
+- CMS Content
+- Notifications
+
+Keep only:
+- Dashboard
+- Orders
+- Inventory
+- Tasks
+- Activity Log
+
+#### [MODIFY] [App.jsx](file:///c:/uniquet/admin/src/App.jsx)
+Remove routes:
+- `/products`
+- `/users`
+- `/categories`
+- `/coupons`
+- `/cms`
+- `/notifications`
+
+---
+
+### Super Admin Panel - Keep All Features
+
+No changes needed - Super Admin retains all 12 features.
+
+---
+
+## User Decision Required
+
+> [!IMPORTANT]
+> **Confirm this feature distribution:**
+> 
+> **Super Admin (Port 5174):** Full control - 12 features
+> - Products, Categories, Collections, Orders, CMS, Coupons, Users, SEO, Admin Management, Notifications, Activity Logs, Dashboard
+> 
+> **Admin (Port 5173):** Operations only - 5 features
+> - Dashboard (limited), Orders, Inventory, Tasks, Activity Log (own only)
+> 
+> Should I proceed with removing the 6 features from the Admin panel?
